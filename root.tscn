@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://wsgvbras3wjp"]
+
+[ext_resource type="Script" uid="uid://bm6ba47cjjaft" path="res://text_input_debug.gd" id="1_pq8q7"]
+[ext_resource type="Script" uid="uid://d0djl582crbd7" path="res://boom.gd" id="1_pyidc"]
+[ext_resource type="AudioStream" uid="uid://mfqy1st0da4" path="res://SFX/Voice Lines/Perfect!.mp3" id="3_28aoi"]
+[ext_resource type="Script" uid="uid://b4yrwxf7n5kbd" path="res://audio_event_bus_handler.gd" id="3_jnlp7"]
+[ext_resource type="AudioStream" uid="uid://c0fxopp1q6tej" path="res://SFX/Voice Lines/Sonic Boom.mp3" id="5_jnlp7"]
+
+[node name="Root" type="Node2D" unique_id=787148328]
+
+[node name="Boom" type="Node" parent="." unique_id=1872412326 node_paths=PackedStringArray("boom_label")]
+script = ExtResource("1_pyidc")
+boom_label = NodePath("../BoxContainer/Boom")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=796566291]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Boom" type="Label" parent="BoxContainer" unique_id=611447277]
+layout_mode = 2
+
+[node name="Debug" type="Label" parent="BoxContainer" unique_id=948403946 node_paths=PackedStringArray("label_node")]
+layout_mode = 2
+script = ExtResource("1_pq8q7")
+label_node = NodePath(".")
+
+[node name="AudioEventBusHandler" type="Node" parent="." unique_id=218842138 node_paths=PackedStringArray("perfect_audio", "sonic_boom_audio")]
+script = ExtResource("3_jnlp7")
+perfect_audio = NodePath("Perfect!")
+sonic_boom_audio = NodePath("Sonic Boom")
+
+[node name="Perfect!" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=152721188]
+stream = ExtResource("3_28aoi")
+max_polyphony = 2
+
+[node name="Sonic Boom" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=1721849765]
+stream = ExtResource("5_jnlp7")
+max_polyphony = 2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8cnp5juak0p4"
+path="res://.godot/imported/Somersault!.mp3-9294a282c0da652d82df31422f8f1e51.mp3str"
+
+[deps]
+
+source_file="res://SFX/Voice Lines/Somersault!.mp3"
+dest_files=["res://.godot/imported/Somersault!.mp3-9294a282c0da652d82df31422f8f1e51.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

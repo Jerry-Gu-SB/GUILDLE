@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://da42rsmardeee"
+path="res://.godot/imported/Yeah!.mp3-804aa19bec0453a700bc4c6fa1a9a8e8.mp3str"
+
+[deps]
+
+source_file="res://SFX/Voice Lines/Yeah!.mp3"
+dest_files=["res://.godot/imported/Yeah!.mp3-804aa19bec0453a700bc4c6fa1a9a8e8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

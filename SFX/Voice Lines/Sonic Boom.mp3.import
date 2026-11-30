@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c0fxopp1q6tej"
+path="res://.godot/imported/Sonic Boom.mp3-3c365736e2ee58274381b9c4e7a5f9b5.mp3str"
+
+[deps]
+
+source_file="res://SFX/Voice Lines/Sonic Boom.mp3"
+dest_files=["res://.godot/imported/Sonic Boom.mp3-3c365736e2ee58274381b9c4e7a5f9b5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

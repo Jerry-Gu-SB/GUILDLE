@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djcua1wslhgbs"
+path="res://.godot/imported/Ohhh!.mp3-ac6b8cd3e33398f86a477b08acff94fe.mp3str"
+
+[deps]
+
+source_file="res://SFX/Voice Lines/Ohhh!.mp3"
+dest_files=["res://.godot/imported/Ohhh!.mp3-ac6b8cd3e33398f86a477b08acff94fe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
