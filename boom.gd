@@ -4,11 +4,18 @@ var x_input
 var y_input
 var punch_input
 var forward_start
+var back_released
+
 
 var charge_frame = 0
 var buffer_frame = 0
 var punch_frame = 0
 var forward_frame = 0
+
+var in_buffer = false
+var punched = false
+var forward_input_pressed = false
+var charged = false
 
 const BUFFER_WINDOW: int = 10
 const CHARGE_TIME: int = 45
@@ -21,47 +28,74 @@ const PERFECT_BUFFER: int = 3
 # logic: charge, then after releasing charge you have must press forward and punch somewhere in an 10f window. 
 # if the punch input and forward input must be within 3 frames of each other to get perfect
 
+
+func reset_vars(reason: String):
+	print("VARS RESET: " + reason)
+	charge_frame = 0
+	buffer_frame = 0
+	punch_frame = 0
+	forward_frame = 0
+	charged = false
+	in_buffer = false
+	
 func _physics_process(delta: float) -> void:
 	forward_start = Input.is_action_just_pressed("ui_right")
+	back_released = Input.is_action_just_released("ui_left")
 	x_input = Input.get_axis("ui_left", "ui_right")
 	y_input = Input.get_axis("ui_up", "ui_down")
 	punch_input = Input.is_action_just_pressed("punch")
 	
-	if x_input == 1 && y_input == 0 && forward_start:
-		forward_frame = buffer_frame
+	# ========= Charge frames ================
+	if charge_frame >= CHARGE_TIME:
+		charged = true
 	
-	if punch_input:
-		punch_frame = buffer_frame
-
-	# Buffer window
-	if buffer_frame <= BUFFER_WINDOW:
-		if (forward_frame > 0 and punch_frame > 0):
-			if abs(forward_frame - punch_frame) <= PERFECT_BUFFER:
-				print("PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame))
+	if back_released and charged:
+		in_buffer = true
+		charged = false
+		charge_frame = 0
+	
+	if back_released and not in_buffer:
+		reset_vars("back released and not in buffer")
+		
+	# ========= Buffer Frames ===============
+	if buffer_frame > BUFFER_WINDOW:
+		reset_vars("buffer frame > buffer window")
+	
+	if in_buffer:
+		if punch_input:
+			print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
+			punched = true
+			punch_frame = buffer_frame
+		
+		if not forward_input_pressed and x_input == 1 and y_input == 0:
+			forward_input_pressed = true
+			forward_frame = buffer_frame
+		
+		if punched and punch_frame < forward_frame:
+			reset_vars("punch pressed before forward in buffer")
+		
+		if forward_input_pressed and punched:
+			if punch_frame - forward_frame < PERFECT_BUFFER:
+				print("PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
 				EventBus.emit_signal("sonic_boom_PERFECT")
 			else:
-				print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame))
+				print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
 				EventBus.emit_signal("sonic_boom_NORMAL")
-			charge_frame = 0
-			buffer_frame = 0
-			punch_frame = 0
+			
+			in_buffer = false
+			punched = false
+			forward_input_pressed = false
 			forward_frame = 0
-	
-		# lost charge
-		# 1. Let go of back, and buffer frame expires
-		# 2. in buffer time, press punch before forward
-		# 3. in buffer time, forward pressed, but punch pressed outside buffer window
-		# 4. press forward you've hit 45 frames charge
-	if buffer_frame > BUFFER_WINDOW or (x_input >= 0 and 1 < charge_frame and charge_frame < CHARGE_TIME) or (punch_frame > 0 and forward_frame == 0 and buffer_frame > 0):
-		print("LOST CHARGE - " + "forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame))
-		charge_frame = 0
-		buffer_frame = 0
-		punch_frame = 0
-		forward_frame = 0
+			punch_frame = 0
+			buffer_frame = 0
+			
+			
 		
+	if in_buffer:
+		buffer_frame += 1
 	if x_input < 0:
 		charge_frame += 1
-	if x_input >= 0 && charge_frame > CHARGE_TIME:
-		buffer_frame += 1
-		
+	
 	boom_label.text = "\nCharge Frame: " + str(charge_frame) + " Buffer Frame: " + str(buffer_frame)
+	boom_label.text += "\nCharged: " + str(charged) + " In Buffer: " + str(in_buffer)
+	boom_label.text += "\nPunch frame: " + str(punch_frame) + " Forward frame: " + str(forward_frame)
