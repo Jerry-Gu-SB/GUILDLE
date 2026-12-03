@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://wsgvbras3wjp"]
 
+[ext_resource type="Script" uid="uid://xy0xwwsbtxar" path="res://kick.gd" id="1_l8v81"]
 [ext_resource type="Script" uid="uid://bm6ba47cjjaft" path="res://text_input_debug.gd" id="1_pq8q7"]
 [ext_resource type="Script" uid="uid://d0djl582crbd7" path="res://boom.gd" id="1_pyidc"]
 [ext_resource type="AudioStream" uid="uid://mfqy1st0da4" path="res://SFX/Voice Lines/Perfect!.mp3" id="3_28aoi"]
 [ext_resource type="Script" uid="uid://b4yrwxf7n5kbd" path="res://audio_event_bus_handler.gd" id="3_jnlp7"]
 [ext_resource type="AudioStream" uid="uid://c0fxopp1q6tej" path="res://SFX/Voice Lines/Sonic Boom.mp3" id="5_jnlp7"]
+[ext_resource type="AudioStream" uid="uid://c8cnp5juak0p4" path="res://SFX/Voice Lines/Somersault!.mp3" id="7_vyht1"]
+[ext_resource type="AudioStream" uid="uid://b2o20ljw7fdvd" path="res://SFX/Voice Lines/Flash Kick.mp3" id="8_bf3um"]
 
 [node name="Root" type="Node2D" unique_id=787148328]
+
+[node name="Kick" type="Node" parent="." unique_id=62025805 node_paths=PackedStringArray("kick_label")]
+script = ExtResource("1_l8v81")
+kick_label = NodePath("../BoxContainer/Kick")
 
 [node name="Boom" type="Node" parent="." unique_id=1872412326 node_paths=PackedStringArray("boom_label")]
 script = ExtResource("1_pyidc")
@@ -19,15 +26,20 @@ offset_bottom = 40.0
 [node name="Boom" type="Label" parent="BoxContainer" unique_id=611447277]
 layout_mode = 2
 
+[node name="Kick" type="Label" parent="BoxContainer" unique_id=1693687824]
+layout_mode = 2
+
 [node name="Debug" type="Label" parent="BoxContainer" unique_id=948403946 node_paths=PackedStringArray("label_node")]
 layout_mode = 2
 script = ExtResource("1_pq8q7")
 label_node = NodePath(".")
 
-[node name="AudioEventBusHandler" type="Node" parent="." unique_id=218842138 node_paths=PackedStringArray("perfect_audio", "sonic_boom_audio")]
+[node name="AudioEventBusHandler" type="Node" parent="." unique_id=218842138 node_paths=PackedStringArray("perfect_audio", "sonic_boom_audio", "flash_kick_audio", "somersault_audio")]
 script = ExtResource("3_jnlp7")
 perfect_audio = NodePath("Perfect!")
 sonic_boom_audio = NodePath("Sonic Boom")
+flash_kick_audio = NodePath("Flash Kick")
+somersault_audio = NodePath("Somersault")
 
 [node name="Perfect!" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=152721188]
 stream = ExtResource("3_28aoi")
@@ -35,4 +47,12 @@ max_polyphony = 2
 
 [node name="Sonic Boom" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=1721849765]
 stream = ExtResource("5_jnlp7")
+max_polyphony = 2
+
+[node name="Somersault" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=56203840]
+stream = ExtResource("7_vyht1")
+max_polyphony = 2
+
+[node name="Flash Kick" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=391523670]
+stream = ExtResource("8_bf3um")
 max_polyphony = 2

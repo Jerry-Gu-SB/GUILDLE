@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 		
 		if forward_input_pressed and punched:
 			if punch_frame - forward_frame < PERFECT_BUFFER:
-				print("PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
+				print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
 				EventBus.emit_signal("sonic_boom_PERFECT")
 			else:
 				print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
