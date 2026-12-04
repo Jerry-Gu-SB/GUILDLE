@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsuoyesy3jp2a"
+path="res://.godot/imported/Street Fighter 6 Guile Voice Lines + Efforts.mp3-2e3e43d2b8482cd78ac120652e872e91.mp3str"
+
+[deps]
+
+source_file="res://SFX/Street Fighter 6 Guile Voice Lines + Efforts.mp3"
+dest_files=["res://.godot/imported/Street Fighter 6 Guile Voice Lines + Efforts.mp3-2e3e43d2b8482cd78ac120652e872e91.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
