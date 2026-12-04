@@ -37,6 +37,16 @@ func reset_vars(reason: String):
 	up_frame = 0
 	charged = false
 	in_buffer = false
+
+func _enter_tree() -> void:
+	EventBus.connect("sonic_boom_NORMAL", _process_flash_kick_NORMAL_event)
+	EventBus.connect("sonic_boom_PERFECT", _process_flash_kick_PERFECT_event)
+
+func _process_flash_kick_NORMAL_event():
+	reset_vars("boom normal")
+
+func _process_flash_kick_PERFECT_event():
+	reset_vars("boom PERFECT")
 	
 func _physics_process(_delta: float) -> void:
 	up_start = Input.is_action_just_pressed("ui_up")
@@ -63,11 +73,11 @@ func _physics_process(_delta: float) -> void:
 	
 	if in_buffer:
 		if kick_input:
-			print("Kicked on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
+			#print("Kicked on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
 			kicked = true
 			kick_frame = buffer_frame
 		
-		if not up_input_pressed and x_input == 0 and y_input == -1:
+		if not up_input_pressed and y_input == -1:
 			up_input_pressed = true
 			up_frame = buffer_frame
 		

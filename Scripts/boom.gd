@@ -40,7 +40,19 @@ func reset_vars(reason: String):
 	charged = false
 	in_buffer = false
 	left_right_flag = 0
-	
+
+
+func _enter_tree() -> void:
+	EventBus.connect("flash_kick_NORMAL", _process_flash_kick_NORMAL_event)
+	EventBus.connect("flash_kick_PERFECT", _process_flash_kick_PERFECT_event)
+
+func _process_flash_kick_NORMAL_event():
+	reset_vars("kick normal")
+
+func _process_flash_kick_PERFECT_event():
+	reset_vars("kick PERFECT")
+
+
 func _physics_process(delta: float) -> void:
 	if left_right_flag == 0:
 		if Input.is_action_pressed("ui_left"):
@@ -75,7 +87,7 @@ func _physics_process(delta: float) -> void:
 		
 		if in_buffer:
 			if punch_input:
-				print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
+				#print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
 				punched = true
 				punch_frame = buffer_frame
 			
