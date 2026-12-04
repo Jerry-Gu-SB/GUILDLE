@@ -8,6 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://c0fxopp1q6tej" path="res://SFX/Voice Lines/Sonic Boom.mp3" id="5_jnlp7"]
 [ext_resource type="AudioStream" uid="uid://c8cnp5juak0p4" path="res://SFX/Voice Lines/Somersault!.mp3" id="7_vyht1"]
 [ext_resource type="AudioStream" uid="uid://b2o20ljw7fdvd" path="res://SFX/Voice Lines/Flash Kick.mp3" id="8_bf3um"]
+[ext_resource type="Script" uid="uid://vbadrbetplrm" path="res://Scripts/hander_game_loop.gd" id="9_huihk"]
+
+[sub_resource type="TileSet" id="TileSet_4jx01"]
+tile_shape = 2
 
 [node name="Root" type="Node2D" unique_id=787148328]
 
@@ -56,3 +60,9 @@ max_polyphony = 2
 [node name="Flash Kick" type="AudioStreamPlayer" parent="AudioEventBusHandler" unique_id=391523670]
 stream = ExtResource("8_bf3um")
 max_polyphony = 2
+
+[node name="GameLoop" type="Node" parent="." unique_id=957544355]
+script = ExtResource("9_huihk")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=86110427]
+tile_set = SubResource("TileSet_4jx01")
