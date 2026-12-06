@@ -11,6 +11,12 @@ script = ExtResource("2_a3fvq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646322201]
 shape = SubResource("RectangleShape2D_4jx01")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=765289748]
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=765289748]
 scale = Vector2(0.155, 0.155)
 texture = ExtResource("1_dd8w4")
+
+[node name="IndicatorSprite" type="Sprite2D" parent="." unique_id=1759874609]
+position = Vector2(0, -10.000001)
+scale = Vector2(0.009, 0.3)
+texture = ExtResource("1_dd8w4")
+offset = Vector2(0, -64)
