@@ -6,19 +6,18 @@ extends Node
 @export var somersault_audio : AudioStreamPlayer
 
 func _enter_tree() -> void:
-	EventBus.connect("sonic_boom_NORMAL", _process_sonic_boom_event)
-	EventBus.connect("sonic_boom_PERFECT", _process_sonic_boom_PERFECT_event)
-	EventBus.connect("flash_kick_NORMAL", _process_flash_kick_NORMAL_event)
-	EventBus.connect("flash_kick_PERFECT", _process_flash_kick_PERFECT_event)
+	EventBus.connect("sonic_boom", _process_sonic_boom_event)
+	EventBus.connect("flash_kick", _process_flash_kick_event)
 	
-func _process_sonic_boom_event():
-	sonic_boom_audio.play()
+func _process_sonic_boom_event(_button: Enums.BUTTON_TYPE, perfect: bool):
+	if perfect:
+		perfect_audio.play()
+	else:
+		sonic_boom_audio.play()
 	
-func _process_sonic_boom_PERFECT_event():
-	perfect_audio.play()
+func _process_flash_kick_event(_button: Enums.BUTTON_TYPE, perfect: bool):
+	if perfect:
+		flash_kick_audio.play()
+	else:
+		somersault_audio.play()
 	
-func _process_flash_kick_NORMAL_event():
-	somersault_audio.play()
-	
-func _process_flash_kick_PERFECT_event():
-	flash_kick_audio.play()

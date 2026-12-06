@@ -1,6 +1,0 @@
-extends Node
-
-signal sonic_boom_NORMAL
-signal sonic_boom_PERFECT
-signal flash_kick_NORMAL
-signal flash_kick_PERFECT

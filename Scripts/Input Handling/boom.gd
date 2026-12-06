@@ -31,7 +31,7 @@ var left_right_flag = 0
 # if the punch input and forward input must be within 3 frames of each other to get perfect
 
 
-func reset_vars(reason: String):
+func reset_vars(_reason: String):
 	#print("VARS RESET: " + reason)
 	charge_frame = 0
 	buffer_frame = 0
@@ -41,19 +41,33 @@ func reset_vars(reason: String):
 	in_buffer = false
 	left_right_flag = 0
 
+func get_punch_strength():
+	if Input.is_action_just_pressed("light_punch"):
+		return Enums.BUTTON_TYPE.LIGHT
+	elif Input.is_action_just_pressed("medium_punch"):
+		return Enums.BUTTON_TYPE.MEDIUM
+	elif Input.is_action_just_pressed("heavy_punch"):
+		return Enums.BUTTON_TYPE.HEAVY
+	else:
+		push_error("ERROR: get_punch_strength")
+
+func is_punch_just_pressed():
+	if Input.is_action_just_pressed("light_punch"):
+		return true
+	elif Input.is_action_just_pressed("medium_punch"):
+		return true
+	elif Input.is_action_just_pressed("heavy_punch"):
+		return true
+	else:
+		return false
 
 func _enter_tree() -> void:
-	EventBus.connect("flash_kick_NORMAL", _process_flash_kick_NORMAL_event)
-	EventBus.connect("flash_kick_PERFECT", _process_flash_kick_PERFECT_event)
+	EventBus.connect("flash_kick", _process_flash_kick_event)
 
-func _process_flash_kick_NORMAL_event():
-	reset_vars("kick normal")
+func _process_flash_kick_event(_button_pressed, _perfect):
+	reset_vars("flash kicked")
 
-func _process_flash_kick_PERFECT_event():
-	reset_vars("kick PERFECT")
-
-
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if left_right_flag == 0:
 		if Input.is_action_pressed("ui_left"):
 			left_right_flag = -1
@@ -67,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		back_released = Input.is_action_just_released("ui_left")
 		x_input = Input.get_axis("ui_left", "ui_right")
 		y_input = Input.get_axis("ui_up", "ui_down")
-		punch_input = Input.is_action_just_pressed("punch")
+		punch_input = is_punch_just_pressed()
 		
 		# ========= Charge frames ================
 		if charge_frame >= CHARGE_TIME:
@@ -101,10 +115,10 @@ func _physics_process(delta: float) -> void:
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
 					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom_PERFECT")
+					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, true)
 				else:
 					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom_NORMAL")
+					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, false)
 				
 				in_buffer = false
 				punched = false
@@ -128,7 +142,7 @@ func _physics_process(delta: float) -> void:
 		back_released = Input.is_action_just_released("ui_right")
 		x_input = Input.get_axis("ui_left", "ui_right")
 		y_input = Input.get_axis("ui_up", "ui_down")
-		punch_input = Input.is_action_just_pressed("punch")
+		punch_input = is_punch_just_pressed()
 		
 		# ========= Charge frames ================
 		if charge_frame >= CHARGE_TIME:
@@ -162,10 +176,10 @@ func _physics_process(delta: float) -> void:
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
 					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom_PERFECT")
+					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, true)
 				else:
 					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom_NORMAL")
+					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, false)
 
 				in_buffer = false
 				punched = false

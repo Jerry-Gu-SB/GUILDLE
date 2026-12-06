@@ -38,22 +38,38 @@ func reset_vars(reason: String):
 	charged = false
 	in_buffer = false
 
+func get_kick_strength():
+	if Input.is_action_just_pressed("light_kick"):
+		return Enums.BUTTON_TYPE.LIGHT
+	elif Input.is_action_just_pressed("medium_kick"):
+		return Enums.BUTTON_TYPE.MEDIUM
+	elif Input.is_action_just_pressed("heavy_kick"):
+		return Enums.BUTTON_TYPE.HEAVY
+	else:
+		push_error("ERROR: get_kick_strength")
+
+func is_kick_just_pressed():
+	if Input.is_action_just_pressed("light_kick"):
+		return true
+	elif Input.is_action_just_pressed("medium_kick"):
+		return true
+	elif Input.is_action_just_pressed("heavy_kick"):
+		return true
+	else:
+		return false
+
 func _enter_tree() -> void:
-	EventBus.connect("sonic_boom_NORMAL", _process_flash_kick_NORMAL_event)
-	EventBus.connect("sonic_boom_PERFECT", _process_flash_kick_PERFECT_event)
+	EventBus.connect("sonic_boom", _process_sonic_boom_event)
 
-func _process_flash_kick_NORMAL_event():
-	reset_vars("boom normal")
-
-func _process_flash_kick_PERFECT_event():
-	reset_vars("boom PERFECT")
+func _process_sonic_boom_event(_button_pressed, _perfect):
+	reset_vars("boom")
 	
 func _physics_process(_delta: float) -> void:
 	up_start = Input.is_action_just_pressed("ui_up")
 	down_released = Input.is_action_just_released("ui_down")
 	x_input = Input.get_axis("ui_left", "ui_right")
 	y_input = Input.get_axis("ui_up", "ui_down")
-	kick_input = Input.is_action_just_pressed("kick")
+	kick_input = is_kick_just_pressed()
 	
 	# ========= Charge frames ================
 	if charge_frame >= CHARGE_TIME:
@@ -87,10 +103,10 @@ func _physics_process(_delta: float) -> void:
 		if up_input_pressed and kicked:
 			if kick_frame - up_frame < PERFECT_BUFFER:
 				print("FLASH_KICK_PERFECT - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame))
-				EventBus.emit_signal("flash_kick_PERFECT")
+				EventBus.emit_signal("flash_kick", Enums.BUTTON_TYPE.LIGHT, true)
 			else:
 				print("FLASH_KICK - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame))
-				EventBus.emit_signal("flash_kick_NORMAL")
+				EventBus.emit_signal("flash_kick", Enums.BUTTON_TYPE.LIGHT, false)
 			
 			in_buffer = false
 			kicked = false
