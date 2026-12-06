@@ -105,10 +105,10 @@ func _physics_process(_delta: float) -> void:
 		if up_input_pressed and kicked:
 			if kick_frame - up_frame < PERFECT_BUFFER:
 				print("FLASH_KICK_PERFECT - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
-				EventBus.emit_signal("flash_kick", Enums.BUTTON_TYPE.LIGHT, true)
+				EventBus.emit_signal("flash_kick", button_type, true)
 			else:
 				print("FLASH_KICK - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
-				EventBus.emit_signal("flash_kick", Enums.BUTTON_TYPE.LIGHT, false)
+				EventBus.emit_signal("flash_kick", button_type, false)
 			
 			in_buffer = false
 			kicked = false

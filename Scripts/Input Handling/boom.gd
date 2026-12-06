@@ -25,7 +25,6 @@ const PERFECT_BUFFER: int = 3
 @export var boom_label : Label
 
 var left_right_flag = 0
-
 # order should be: check charge buffer, run commands, resolve commands, increment frame counter
 
 # logic: charge, then after releasing charge you have must press forward and punch somewhere in an 10f window. 
