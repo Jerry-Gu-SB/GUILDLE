@@ -1,16 +1,17 @@
 extends Node
 
-var x_input
-var y_input
-var punch_input
-var forward_start
-var back_released
+var x_input : float
+var y_input : float
+var punch_input : int
+var forward_start : bool
+var back_released : bool
+var button_type : Enums.BUTTON_TYPE
 
 
-var charge_frame = 0
-var buffer_frame = 0
-var punch_frame = 0
-var forward_frame = 0
+var charge_frame: int = 0
+var buffer_frame: int = 0
+var punch_frame: int = 0
+var forward_frame: int = 0
 
 var in_buffer = false
 var punched = false
@@ -42,12 +43,12 @@ func reset_vars(_reason: String):
 	left_right_flag = 0
 
 func get_punch_strength():
-	if Input.is_action_just_pressed("light_punch"):
-		return Enums.BUTTON_TYPE.LIGHT
+	if Input.is_action_just_pressed("heavy_punch"):
+		return Enums.BUTTON_TYPE.HEAVY
 	elif Input.is_action_just_pressed("medium_punch"):
 		return Enums.BUTTON_TYPE.MEDIUM
-	elif Input.is_action_just_pressed("heavy_punch"):
-		return Enums.BUTTON_TYPE.HEAVY
+	elif Input.is_action_just_pressed("light_punch"):
+		return Enums.BUTTON_TYPE.LIGHT
 	else:
 		push_error("ERROR: get_punch_strength")
 
@@ -104,6 +105,7 @@ func _physics_process(_delta: float) -> void:
 				#print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
 				punched = true
 				punch_frame = buffer_frame
+				button_type = get_punch_strength()
 			
 			if not forward_input_pressed and x_input == 1 and y_input == 0:
 				forward_input_pressed = true
@@ -114,11 +116,11 @@ func _physics_process(_delta: float) -> void:
 			
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
-					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, true)
+					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					EventBus.emit_signal("sonic_boom", button_type, true)
 				else:
-					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, false)
+					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					EventBus.emit_signal("sonic_boom", button_type, false)
 				
 				in_buffer = false
 				punched = false
@@ -165,6 +167,7 @@ func _physics_process(_delta: float) -> void:
 				print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
 				punched = true
 				punch_frame = buffer_frame
+				button_type = get_punch_strength()
 			
 			if not forward_input_pressed and x_input == -1 and y_input == 0:
 				forward_input_pressed = true
@@ -175,11 +178,11 @@ func _physics_process(_delta: float) -> void:
 			
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
-					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, true)
+					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame), " BUTTON TYPE: " + str(button_type))
+					EventBus.emit_signal("sonic_boom", button_type, true)
 				else:
-					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame))
-					EventBus.emit_signal("sonic_boom", Enums.BUTTON_TYPE.LIGHT, false)
+					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					EventBus.emit_signal("sonic_boom", button_type, false)
 
 				in_buffer = false
 				punched = false

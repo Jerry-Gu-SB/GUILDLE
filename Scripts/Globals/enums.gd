@@ -1,7 +1,3 @@
 extends Node
 
-enum BUTTON_TYPE {
-	LIGHT,
-	MEDIUM,
-	HEAVY
-}
+enum BUTTON_TYPE { LIGHT, MEDIUM, HEAVY }
