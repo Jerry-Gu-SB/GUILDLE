@@ -40,7 +40,7 @@ func _physics_process(delta):
 		move_and_collide(velocity * delta)
 
 
-func process_sonic_boom_event(button: Enums.BUTTON_TYPE, _perfect):
+func process_sonic_boom_event(_button: Enums.BUTTON_TYPE, _perfect):
 	recovery_time = recovery_frames_dict["sonic_boom"]
 
 func process_flash_kick_event(button: Enums.BUTTON_TYPE, _perfect):

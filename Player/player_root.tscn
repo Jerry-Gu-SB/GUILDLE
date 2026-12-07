@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://djelygu0v6kv5" path="res://icon.svg" id="1_dd8w4"]
 [ext_resource type="Script" uid="uid://vfdhoygeisq" path="res://Player/movement_handler.gd" id="2_a3fvq"]
+[ext_resource type="Script" uid="uid://dctlx3riqsjgf" path="res://Player/bubble_launcher.gd" id="3_am2c4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jx01"]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=579853456]
+collision_mask = 5
 script = ExtResource("2_a3fvq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646322201]
@@ -15,8 +17,11 @@ shape = SubResource("RectangleShape2D_4jx01")
 scale = Vector2(0.155, 0.155)
 texture = ExtResource("1_dd8w4")
 
-[node name="IndicatorSprite" type="Sprite2D" parent="." unique_id=1759874609]
+[node name="Node2D" type="Node2D" parent="." unique_id=1166994038]
 position = Vector2(0, -10.000001)
-scale = Vector2(0.009, 0.3)
+script = ExtResource("3_am2c4")
+
+[node name="IndicatorSprite" type="Sprite2D" parent="Node2D" unique_id=1759874609]
+scale = Vector2(0.055, 0.055)
 texture = ExtResource("1_dd8w4")
 offset = Vector2(0, -64)

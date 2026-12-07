@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c24o53mof7qea"]
+
+[ext_resource type="Texture2D" uid="uid://dgp7tvios34c" path="res://Art Assets/Button Icons/SF6 Button Icons RAW.png" id="1_ia3bi"]
+[ext_resource type="Script" uid="uid://ovsoq4ocbp2b" path="res://Player/player_bubble.gd" id="2_s5mhu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4jx01"]
+
+[node name="Bubble" type="CharacterBody2D" unique_id=1883809166 node_paths=PackedStringArray("sprite_LK", "sprite_MK", "sprite_HK", "sprite_LP", "sprite_MP", "sprite_HP")]
+collision_layer = 2
+collision_mask = 6
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("2_s5mhu")
+sprite_LK = NodePath("Sprites/LK Sprite")
+sprite_MK = NodePath("Sprites/MK Sprite")
+sprite_HK = NodePath("Sprites/HK Sprite")
+sprite_LP = NodePath("Sprites/LP Sprite")
+sprite_MP = NodePath("Sprites/MP Sprite")
+sprite_HP = NodePath("Sprites/HP Sprite")
+
+[node name="Sprites" type="Node2D" parent="." unique_id=85346097]
+
+[node name="LK Sprite" type="Sprite2D" parent="Sprites" unique_id=1028381663]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="MK Sprite" type="Sprite2D" parent="Sprites" unique_id=2116064851]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="HK Sprite" type="Sprite2D" parent="Sprites" unique_id=29019971]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="LP Sprite" type="Sprite2D" parent="Sprites" unique_id=611731588]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)
+
+[node name="MP Sprite" type="Sprite2D" parent="Sprites" unique_id=1760583122]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 16)
+
+[node name="HP Sprite" type="Sprite2D" parent="Sprites" unique_id=1997019205]
+visible = false
+texture = ExtResource("1_ia3bi")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1710856094]
+scale = Vector2(0.775, 0.775)
+shape = SubResource("CircleShape2D_4jx01")

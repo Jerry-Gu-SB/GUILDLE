@@ -115,10 +115,10 @@ func _physics_process(_delta: float) -> void:
 			
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
-					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					#print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
 					EventBus.emit_signal("sonic_boom", button_type, true)
 				else:
-					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					#print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
 					EventBus.emit_signal("sonic_boom", button_type, false)
 				
 				in_buffer = false
@@ -163,7 +163,7 @@ func _physics_process(_delta: float) -> void:
 		
 		if in_buffer:
 			if punch_input:
-				print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
+				#print("Punched on buffer_frame: " + str(buffer_frame) + "/" + str(BUFFER_WINDOW))
 				punched = true
 				punch_frame = buffer_frame
 				button_type = get_punch_strength()
@@ -177,10 +177,10 @@ func _physics_process(_delta: float) -> void:
 			
 			if forward_input_pressed and punched:
 				if punch_frame - forward_frame < PERFECT_BUFFER:
-					print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame), " BUTTON TYPE: " + str(button_type))
+					#print("SONIC BOOM PERFECT - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame), " BUTTON TYPE: " + str(button_type))
 					EventBus.emit_signal("sonic_boom", button_type, true)
 				else:
-					print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+					#print("SONIC BOOM - forward_frame: " + str(forward_frame) + " punch_frame: " + str(punch_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
 					EventBus.emit_signal("sonic_boom", button_type, false)
 
 				in_buffer = false

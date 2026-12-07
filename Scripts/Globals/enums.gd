@@ -1,3 +1,7 @@
 extends Node
 
+# LIGHT, MEDIUM, HEAVY
 enum BUTTON_TYPE { LIGHT, MEDIUM, HEAVY }
+
+# PUNCH, KICK
+enum BUTTON_P_OR_K { PUNCH, KICK }
