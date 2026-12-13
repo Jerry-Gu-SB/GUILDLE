@@ -15,17 +15,18 @@ var button_K_or_P : Enums.BUTTON_P_OR_K
 var button_strength: Enums.BUTTON_TYPE
 var perfect : bool
 var angle: float
-
 var velocity_scaler: float
 
-var velocity_dict = { "normal" = 50, "perfect" = 100}
+var velocity_dict = { "normal" = 250, "perfect" = 500}
 
-static func new_bubble(button_K_or_P_, button_strength_, perfect_, angle_):
+static func new_bubble(button_K_or_P_, button_strength_, perfect_, angle_, global_position_):
 	var bubble_instance: PlayerBubble = scene.instantiate()
 	bubble_instance.button_K_or_P = button_K_or_P_
 	bubble_instance.button_strength = button_strength_
 	bubble_instance.perfect = perfect_
 	bubble_instance.angle = angle_
+	bubble_instance.position = global_position_
+	
 	return bubble_instance
 
 func _enter_tree() -> void:
@@ -52,4 +53,4 @@ func _enter_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.from_angle(angle) * delta * velocity_scaler
-	rotation = angle
+	move_and_collide(velocity)
