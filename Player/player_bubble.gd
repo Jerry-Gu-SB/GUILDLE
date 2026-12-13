@@ -1,5 +1,5 @@
 class_name PlayerBubble
-extends CharacterBody2D
+extends RigidBody2D
 
 const scene = preload("res://Player/bubble.tscn")
 
@@ -50,7 +50,5 @@ func _enter_tree() -> void:
 		velocity_scaler = velocity_dict["perfect"]
 	else:
 		velocity_scaler = velocity_dict["normal"]
-
-func _physics_process(delta: float) -> void:
-	velocity = Vector2.from_angle(angle) * delta * velocity_scaler
-	move_and_collide(velocity)
+	
+	linear_velocity = Vector2.from_angle(angle) * velocity_scaler

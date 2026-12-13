@@ -5,11 +5,10 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4jx01"]
 
-[node name="Bubble" type="CharacterBody2D" unique_id=1883809166 node_paths=PackedStringArray("sprite_LK", "sprite_MK", "sprite_HK", "sprite_LP", "sprite_MP", "sprite_HP")]
+[node name="Bubble" type="RigidBody2D" unique_id=990907696 node_paths=PackedStringArray("sprite_LK", "sprite_MK", "sprite_HK", "sprite_LP", "sprite_MP", "sprite_HP")]
 collision_layer = 2
 collision_mask = 6
-motion_mode = 1
-wall_min_slide_angle = 0.0
+gravity_scale = 0.0
 script = ExtResource("2_s5mhu")
 sprite_LK = NodePath("Sprites/LK Sprite")
 sprite_MK = NodePath("Sprites/MK Sprite")

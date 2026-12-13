@@ -15,6 +15,7 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qw60f"]
 friction = 0.0
+bounce = 1.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qw60f"]
 texture = ExtResource("10_gd4vy")

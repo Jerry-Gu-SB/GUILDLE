@@ -1,13 +1,6 @@
 extends CharacterBody2D
 
-var recovery_frames_dict = {
-	"sonic_boom": 30,
-	"light_kick": 41,
-	"medium_kick": 42,
-	"heavy_kick": 43,
-}
-
-const SPEED = 150
+const SPEED = 13
 
 var cur_frame_recovery = 0
 var recovery_time = 0
@@ -41,16 +34,16 @@ func _physics_process(delta):
 
 
 func process_sonic_boom_event(_button: Enums.BUTTON_TYPE, _perfect):
-	recovery_time = recovery_frames_dict["sonic_boom"]
+	recovery_time = FrameData.recovery_frames_dict["sonic_boom"]
 
 func process_flash_kick_event(button: Enums.BUTTON_TYPE, _perfect):
 	match button:
 		Enums.BUTTON_TYPE.LIGHT:
-			recovery_time = recovery_frames_dict["light_kick"]
+			recovery_time = FrameData.recovery_frames_dict["light_kick"]
 		Enums.BUTTON_TYPE.MEDIUM:
-			recovery_time = recovery_frames_dict["medium_kick"]
+			recovery_time = FrameData.recovery_frames_dict["medium_kick"]
 		Enums.BUTTON_TYPE.HEAVY:
-			recovery_time = recovery_frames_dict["heavy_kick"]
+			recovery_time = FrameData.recovery_frames_dict["heavy_kick"]
 		_:
 			push_error("ERROR: process_flash_kick_event got unexpected value in the button")
 			
