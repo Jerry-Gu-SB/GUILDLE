@@ -52,3 +52,9 @@ func _enter_tree() -> void:
 		velocity_scaler = velocity_dict["normal"]
 	
 	linear_velocity = Vector2.from_angle(angle) * velocity_scaler
+
+
+func _on_body_entered(body: Node) -> void:
+	if body.name == "Bubbles":
+		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
+	
