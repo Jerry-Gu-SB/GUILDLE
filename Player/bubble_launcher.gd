@@ -3,7 +3,7 @@ extends Node2D
 @export var player_bubble_scene = preload("res://Player/bubble.tscn")
 @onready var root_node : CharacterBody2D = $".."
 
-const ANGLE_LIMIT = (PI / 2) - .1
+const ANGLE_LIMIT = (PI / 2) - .2
 const ROTATION_SPEED = 2
 
 var cur_frame_recovery = 0

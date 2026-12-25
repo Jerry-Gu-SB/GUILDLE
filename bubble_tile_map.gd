@@ -6,7 +6,9 @@ var cur_y: float = 0
 
 const LEFT_LIMIT: int = 0
 const RIGHT_LIMIT: int = 19
+
 const RESPAWN_DIST: int = 16
+const BUBBLE_MAP_SPEED: float = .5
 
 const BUBBLE_CHAIN_LENGTH: int = 3
 const BUBBLES_SOURCE_ID = 1
@@ -20,14 +22,16 @@ func handle_bubble_hit_event(pos: Vector2, button_p_or_k: Enums.BUTTON_P_OR_K, b
 	# 1. spawn bubble
 	var local_pos: Vector2 = self.to_local(pos)
 	var grid_pos: Vector2i = local_to_map(local_pos)
+	if grid_pos[1] < ROOT_ROW: grid_pos[1] = ROOT_ROW
 	spawn_bubble(grid_pos, button_p_or_k, button_strength)
 	
+
 	# 2. calculate longest bubble chain
 	# 		a. BFS, only add same bubbles to queue, add all to set
 	#		b. if length(set) > 3, remove all nodes at that coordinate set
 	#		c. add to score or w/e
 	var bubble_chain: Array[Vector2i]= get_bubble_chain(grid_pos, [button_p_or_k], [button_strength])
-	if len(bubble_chain) >= BUBBLE_CHAIN_LENGTH:
+	if len(bubble_chain) > BUBBLE_CHAIN_LENGTH:
 		despawn_bubbles(bubble_chain)
 
 	# 3. find any isolated bubbles
@@ -35,6 +39,8 @@ func handle_bubble_hit_event(pos: Vector2, button_p_or_k: Enums.BUTTON_P_OR_K, b
 	# 		b. for cell in get_used_cells():
 	#				if cell not in non_islated_cells: cell.remove_bubble()
 	#		c. add to score or w/e
+	refresh_root_row_bubbles()
+	print_debug(root_row_bubbles)
 	var non_isolated_bubbles: Array[Vector2i] = []
 	for bubble: Vector2i in root_row_bubbles:
 		var root_chain = get_bubble_chain(bubble, [Enums.BUTTON_P_OR_K.PUNCH, Enums.BUTTON_P_OR_K.KICK], [Enums.BUTTON_TYPE.LIGHT, Enums.BUTTON_TYPE.MEDIUM, Enums.BUTTON_TYPE.HEAVY])
@@ -46,10 +52,10 @@ func handle_bubble_hit_event(pos: Vector2, button_p_or_k: Enums.BUTTON_P_OR_K, b
 	for cell in get_used_cells():
 		if cell not in non_isolated_bubbles:
 			despawn_isolated_bubble_list.append(cell)
-	
 	despawn_bubbles(despawn_isolated_bubble_list)
 	
 func refresh_root_row_bubbles() -> void:
+	root_row_bubbles.clear()
 	for bubble: Vector2i in get_used_cells():
 		# get bubbles on ROOT_ROW using y coord
 		if bubble[1] == ROOT_ROW:
@@ -82,7 +88,7 @@ func despawn_bubbles(coords: Array[Vector2i]) -> void:
 		self.erase_cell(bubble)
 
 func get_bubble_chain(starting_coord: Vector2i, button_types: Array[Enums.BUTTON_P_OR_K], button_strengths: Array[Enums.BUTTON_TYPE]) -> Array[Vector2i]:
-	var return_list: Array[Vector2i] = []
+	var return_list: Array[Vector2i] = [starting_coord]
 	var queue = []
 	var surrounding_cells: Array[Vector2i] = get_surrounding_cells(starting_coord) 
 	var seen: Array[Vector2i] = []
@@ -139,11 +145,19 @@ func filter_valid_bubbles(bubble_list: Array[Vector2i], button_types: Array[Enum
 
 func _physics_process(delta: float) -> void:
 	# move "Bubbles" map down
-	# if cur_y > SPAWN_NEW_ROW:
-	# 	spawn new row
-	pass 
+	position.y += delta * BUBBLE_MAP_SPEED
+	cur_y += delta * BUBBLE_MAP_SPEED
+	if cur_y > RESPAWN_DIST:
+		cur_y = 0
+		spawn_new_row()
 
 func spawn_new_row():
 	# for coord in home row - 1 (like the row on top of the home row)
 	# 		spawn new bubbles at random
+	for column in range(LEFT_LIMIT, RIGHT_LIMIT + 1):
+		var random_button = randi_range(0, 1)
+		var random_strength = randi_range(0, 2)
+		spawn_bubble(Vector2i(column, ROOT_ROW - 1), random_button, random_strength)
+	ROOT_ROW -= 1
+	refresh_root_row_bubbles()
 	pass

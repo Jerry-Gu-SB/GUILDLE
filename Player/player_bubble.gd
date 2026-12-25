@@ -53,9 +53,19 @@ func _enter_tree() -> void:
 	
 	linear_velocity = Vector2.from_angle(angle) * velocity_scaler
 
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if linear_velocity[1] > 0:
+		linear_velocity[1] *= -1
 
-func _on_body_entered(body: Node) -> void:
+func _on_body_shape_entered(body_rid: RID, body: Node, body_shape_index: int, local_shape_index: int) -> void:
 	if body.name == "Bubbles":
 		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
 		self.queue_free()
-	
+		
+	elif body is TileMapLayer and body.name == "Wall":
+		var tile_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
+		
+		var tile_data = body.get_cell_tile_data(tile_coords)
+		if tile_data and tile_data.get_custom_data("Ceiling"):
+			EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
+			self.queue_free()
