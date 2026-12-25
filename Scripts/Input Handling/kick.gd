@@ -31,7 +31,7 @@ const PERFECT_BUFFER: int = 3
 
 
 func reset_vars(reason: String):
-	print("VARS RESET: " + reason)
+	#print("VARS RESET: " + reason)
 	charge_frame = 0
 	buffer_frame = 0
 	kick_frame = 0
@@ -104,10 +104,10 @@ func _physics_process(_delta: float) -> void:
 		
 		if up_input_pressed and kicked:
 			if kick_frame - up_frame < PERFECT_BUFFER:
-				print("FLASH_KICK_PERFECT - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+				#print("FLASH_KICK_PERFECT - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
 				EventBus.emit_signal("flash_kick", button_type, true)
 			else:
-				print("FLASH_KICK - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
+				#print("FLASH_KICK - up_frame: " + str(up_frame) + " kick_frame: " + str(kick_frame) + " CHARGE: " + str(charge_frame) + " BUTTON TYPE: " + str(button_type))
 				EventBus.emit_signal("flash_kick", button_type, false)
 			
 			in_buffer = false

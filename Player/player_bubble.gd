@@ -57,4 +57,5 @@ func _enter_tree() -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.name == "Bubbles":
 		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
+		self.queue_free()
 	
