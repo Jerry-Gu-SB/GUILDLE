@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 50
+const SPEED = 0
 
 var cur_frame_recovery = 0
 var recovery_time = 0

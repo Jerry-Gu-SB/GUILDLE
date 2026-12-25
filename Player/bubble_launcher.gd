@@ -4,7 +4,7 @@ extends Node2D
 @onready var root_node : CharacterBody2D = $".."
 
 const ANGLE_LIMIT = (PI / 2) - .1
-const ROTATION_SPEED = 1
+const ROTATION_SPEED = 2
 
 var cur_frame_recovery = 0
 var recovery_time = 0
@@ -48,6 +48,8 @@ func _physics_process(delta: float) -> void:
 		cur_frame_recovery += 1
 	elif recovery_time == 0:
 		var x_input = Input.get_axis("ui_left", "ui_right")
-		var next_frame_rotation = ROTATION_SPEED * delta * -x_input
-		if abs(rotation + next_frame_rotation) < ANGLE_LIMIT:
-			rotation += next_frame_rotation
+		var y_input = Input.get_axis("ui_up", "ui_down")
+		if y_input != 1:
+			var next_frame_rotation = ROTATION_SPEED * delta * -x_input
+			if abs(rotation + next_frame_rotation) < ANGLE_LIMIT:
+				rotation += next_frame_rotation
