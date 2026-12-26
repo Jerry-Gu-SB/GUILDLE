@@ -30,7 +30,7 @@ const PERFECT_BUFFER: int = 3
 # if the punch input and forward input must be within 3 frames of each other to get perfect
 
 
-func reset_vars(reason: String):
+func reset_vars(_reason: String):
 	#print("VARS RESET: " + reason)
 	charge_frame = 0
 	buffer_frame = 0

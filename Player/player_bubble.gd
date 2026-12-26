@@ -53,11 +53,11 @@ func _enter_tree() -> void:
 	
 	linear_velocity = Vector2.from_angle(angle) * velocity_scaler
 
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
 	if linear_velocity[1] > 0:
 		linear_velocity[1] *= -1
 
-func _on_body_shape_entered(body_rid: RID, body: Node, body_shape_index: int, local_shape_index: int) -> void:
+func _on_body_shape_entered(body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	if body.name == "Bubbles":
 		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
 		self.queue_free()
