@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 EventBus="*uid://dy8qg3fqy7hqy"
 Enums="*uid://db1g7eisp4fb4"
 FrameData="*uid://c00cg5a2w0lv5"
+GlobalVariables="*uid://fr8gxu3dsb1e"
 
 [display]
 
@@ -28,6 +29,15 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[file_customization]
+
+folder_colors={
+"res://Art Assets/": "pink",
+"res://Player/": "blue",
+"res://SFX/": "teal",
+"res://Scripts/": "gray"
+}
 
 [input]
 

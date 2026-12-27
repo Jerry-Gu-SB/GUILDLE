@@ -1,5 +1,7 @@
 extends Node
 
+var game_over: bool = false
+
 var x_input : float
 var y_input : float
 var punch_input : int
@@ -25,11 +27,20 @@ const PERFECT_BUFFER: int = 3
 @export var boom_label : Label
 
 var left_right_flag = 0
+
 # order should be: check charge buffer, run commands, resolve commands, increment frame counter
 
 # logic: charge, then after releasing charge you have must press forward and punch somewhere in an 10f window. 
 # if the punch input and forward input must be within 3 frames of each other to get perfect
+func _ready() -> void:
+	EventBus.connect("flash_kick", _process_flash_kick_event)
+	EventBus.game_over.connect(handle_game_over_event)
 
+func _process_flash_kick_event(_button_pressed, _perfect):
+	reset_vars("flash kicked")
+	
+func handle_game_over_event():
+	game_over = true
 
 func reset_vars(_reason: String):
 	#print("VARS RESET: " + reason)
@@ -61,13 +72,9 @@ func is_punch_just_pressed():
 	else:
 		return false
 
-func _enter_tree() -> void:
-	EventBus.connect("flash_kick", _process_flash_kick_event)
-
-func _process_flash_kick_event(_button_pressed, _perfect):
-	reset_vars("flash kicked")
-
 func _physics_process(_delta: float) -> void:
+	if game_over: return
+	
 	if left_right_flag == 0:
 		if Input.is_action_pressed("ui_left"):
 			left_right_flag = -1

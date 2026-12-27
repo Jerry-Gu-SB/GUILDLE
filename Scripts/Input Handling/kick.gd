@@ -1,5 +1,7 @@
 extends Node
 
+var game_over: bool = false
+
 var x_input: float
 var y_input: float
 var kick_input: int
@@ -29,6 +31,15 @@ const PERFECT_BUFFER: int = 3
 # logic: charge, then after releasing charge you have must press forward and punch somewhere in an 10f window. 
 # if the punch input and forward input must be within 3 frames of each other to get perfect
 
+func _ready() -> void:
+	EventBus.connect("sonic_boom", _process_sonic_boom_event)
+	EventBus.game_over.connect(handle_game_over_event)
+
+func _process_sonic_boom_event(_button_pressed, _perfect):
+	reset_vars("boom")
+	
+func handle_game_over_event():
+	game_over = true
 
 func reset_vars(_reason: String):
 	#print("VARS RESET: " + reason)
@@ -59,13 +70,9 @@ func is_kick_just_pressed():
 	else:
 		return false
 
-func _enter_tree() -> void:
-	EventBus.connect("sonic_boom", _process_sonic_boom_event)
-
-func _process_sonic_boom_event(_button_pressed, _perfect):
-	reset_vars("boom")
-	
 func _physics_process(_delta: float) -> void:
+	if game_over: return
+	
 	up_start = Input.is_action_just_pressed("ui_up")
 	down_released = Input.is_action_just_released("ui_down")
 	x_input = Input.get_axis("ui_left", "ui_right")

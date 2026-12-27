@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://dgp7tvios34c" path="res://Art Assets/Button Icons/SF6 Button Icons RAW.png" id="10_tw3kd"]
 [ext_resource type="Script" uid="uid://cmunucjrjwmra" path="res://Scripts/Stage/bubble_tile_map.gd" id="11_eji0w"]
 [ext_resource type="PackedScene" uid="uid://bqq00dg3hx6ir" path="res://Player/player_root.tscn" id="12_qw60f"]
-[ext_resource type="Script" uid="uid://bh6wrf2klc7d0" path="res://death_zone.gd" id="14_qwhpj"]
+[ext_resource type="Script" uid="uid://bh6wrf2klc7d0" path="res://Scripts/Stage/death_zone.gd" id="14_qwhpj"]
+[ext_resource type="Script" uid="uid://dhfxtp8lefcje" path="res://Scripts/Menus/game_over_menu.gd" id="15_qt76e"]
+[ext_resource type="Script" uid="uid://dhp7tyj12tgqa" path="res://game_ui.gd" id="15_sq7yr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qw60f"]
 friction = 0.0
@@ -96,9 +98,20 @@ custom_data_layer_1/type = 4
 sources/1 = SubResource("TileSetAtlasSource_tw3kd")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jx01"]
-size = Vector2(328, 93)
+size = Vector2(328, 32)
 
-[node name="Root" type="Node2D" unique_id=787148328]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kxjde"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 10
+
+[node name="Game" type="Node2D" unique_id=787148328]
+
+[node name="Game Loop" type="Node" parent="." unique_id=957544355]
+unique_name_in_owner = true
+script = ExtResource("9_huihk")
 
 [node name="Kick" type="Node" parent="." unique_id=62025805 node_paths=PackedStringArray("kick_label")]
 script = ExtResource("1_l8v81")
@@ -131,9 +144,6 @@ max_polyphony = 2
 stream = ExtResource("8_bf3um")
 max_polyphony = 2
 
-[node name="GameLoop" type="Node" parent="." unique_id=957544355]
-script = ExtResource("9_huihk")
-
 [node name="TileMap" type="Node2D" parent="." unique_id=1505033165]
 
 [node name="Wall" type="TileMapLayer" parent="TileMap" unique_id=1337233580]
@@ -142,14 +152,25 @@ tile_map_data = PackedByteArray("AAD//wAAAAAGAAQAAAD//wEAAAAGAAQAAAD//wIAAAAGAAQ
 tile_set = SubResource("TileSet_icn7q")
 
 [node name="Bubbles" type="TileMapLayer" parent="TileMap" unique_id=1264553345]
+unique_name_in_owner = true
 position = Vector2(-160, 0)
 tile_set = SubResource("TileSet_4mjhc")
 use_kinematic_bodies = true
 script = ExtResource("11_eji0w")
-BUBBLE_MAP_SPEED = 50.0
 
 [node name="Player" parent="." unique_id=299229145 instance=ExtResource("12_qw60f")]
 position = Vector2(0, 320)
+
+[node name="Death Zone" type="Area2D" parent="." unique_id=1228342695]
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+priority = 1
+script = ExtResource("14_qwhpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death Zone" unique_id=752749028]
+position = Vector2(4, 312)
+shape = SubResource("RectangleShape2D_4jx01")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=995023045]
 offset = Vector2(0, 163.485)
@@ -175,13 +196,68 @@ layout_mode = 2
 script = ExtResource("1_pq8q7")
 label_node = NodePath(".")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1228342695]
-collision_layer = 0
-collision_mask = 2
-input_pickable = false
-priority = 1
-script = ExtResource("14_qwhpj")
+[node name="Control" type="Control" parent="." unique_id=645980875]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=752749028]
-position = Vector2(4, 281.5)
-shape = SubResource("RectangleShape2D_4jx01")
+[node name="Game UI" type="Control" parent="Control" unique_id=47000900]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("15_sq7yr")
+
+[node name="Current Score" type="RichTextLabel" parent="Control/Game UI" unique_id=1394441825]
+layout_mode = 0
+offset_left = -323.0
+offset_top = -18.0
+offset_right = -173.0
+offset_bottom = 116.0
+text = " Score: 0000"
+fit_content = true
+
+[node name="Game Over Menu" type="Control" parent="Control" unique_id=482603369]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("15_qt76e")
+
+[node name="Panel" type="Panel" parent="Control/Game Over Menu" unique_id=1434755759]
+layout_mode = 0
+offset_left = -324.0
+offset_top = 85.0
+offset_right = 322.0
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kxjde")
+
+[node name="BoxContainer" type="BoxContainer" parent="Control/Game Over Menu" unique_id=231168244]
+layout_mode = 0
+offset_left = -322.0
+offset_top = -18.0
+offset_right = 323.0
+offset_bottom = 346.0
+alignment = 1
+vertical = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/Game Over Menu/BoxContainer" unique_id=654856600]
+layout_mode = 2
+text = "GAME OVER!
+\"I'm the repo man and your butt is mine!\""
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Main Menu" type="Button" parent="Control/Game Over Menu/BoxContainer" unique_id=1427210833]
+layout_mode = 2
+text = "Return to Main Menu
+
+"
+
+[node name="Retry" type="Button" parent="Control/Game Over Menu/BoxContainer" unique_id=1482528002]
+layout_mode = 2
+text = "Retry?"
+
+[connection signal="pressed" from="Control/Game Over Menu/BoxContainer/Main Menu" to="Control/Game Over Menu" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Control/Game Over Menu/BoxContainer/Retry" to="Control/Game Over Menu" method="_on_retry_pressed"]
