@@ -144,6 +144,7 @@ tile_set = SubResource("TileSet_icn7q")
 [node name="Bubbles" type="TileMapLayer" parent="TileMap" unique_id=1264553345]
 position = Vector2(-160, 0)
 tile_set = SubResource("TileSet_4mjhc")
+use_kinematic_bodies = true
 script = ExtResource("11_eji0w")
 BUBBLE_MAP_SPEED = 50.0
 
