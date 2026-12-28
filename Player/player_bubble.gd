@@ -59,7 +59,7 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
 
 func _on_body_shape_entered(body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	if body.name == "Bubbles":
-		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
+		EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength, perfect)
 		self.queue_free()
 		
 	elif body is TileMapLayer and body.name == "Wall":
@@ -67,5 +67,5 @@ func _on_body_shape_entered(body_rid: RID, body: Node, _body_shape_index: int, _
 		
 		var tile_data = body.get_cell_tile_data(tile_coords)
 		if tile_data and tile_data.get_custom_data("Ceiling"):
-			EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength)
+			EventBus.bubble_hit.emit(global_position, button_K_or_P, button_strength, perfect)
 			self.queue_free()

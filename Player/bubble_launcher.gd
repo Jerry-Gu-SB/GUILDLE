@@ -4,7 +4,7 @@ extends Node2D
 @onready var root_node : CharacterBody2D = $".."
 
 const ANGLE_LIMIT = (PI / 2) - .2
-const ROTATION_SPEED = 2
+const ROTATION_SPEED = 1.75
 
 var cur_frame_recovery = 0
 var recovery_time = 0

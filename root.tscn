@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bh6wrf2klc7d0" path="res://Scripts/Stage/death_zone.gd" id="14_qwhpj"]
 [ext_resource type="Script" uid="uid://dhfxtp8lefcje" path="res://Scripts/Menus/game_over_menu.gd" id="15_qt76e"]
 [ext_resource type="Script" uid="uid://dhp7tyj12tgqa" path="res://game_ui.gd" id="15_sq7yr"]
+[ext_resource type="Script" uid="uid://qic73cay60tb" path="res://controller_ui.gd" id="16_r3r3k"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qw60f"]
 friction = 0.0
@@ -205,17 +206,78 @@ offset_bottom = 40.0
 [node name="Game UI" type="Control" parent="Control" unique_id=47000900]
 anchors_preset = 0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 414.0
 script = ExtResource("15_sq7yr")
 
 [node name="Current Score" type="RichTextLabel" parent="Control/Game UI" unique_id=1394441825]
 layout_mode = 0
 offset_left = -323.0
 offset_top = -18.0
-offset_right = -173.0
+offset_right = -169.0
 offset_bottom = 116.0
-text = " Score: 0000"
+text = " Score: 0000000000"
 fit_content = true
+
+[node name="Level" type="RichTextLabel" parent="Control/Game UI" unique_id=1090817805]
+layout_mode = 0
+offset_left = 258.0
+offset_top = -19.0
+offset_right = 368.0
+offset_bottom = 27.0
+text = "Level: 0"
+fit_content = true
+
+[node name="Controller" type="Control" parent="Control/Game UI" unique_id=1244181776]
+anchors_preset = 0
+script = ExtResource("16_r3r3k")
+
+[node name="Kicks" type="Node2D" parent="Control/Game UI/Controller" unique_id=667123373]
+position = Vector2(-16, 0)
+
+[node name="LK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1095833137]
+self_modulate = Color(0.48, 0.48, 0.48, 1)
+position = Vector2(264, 312)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="MK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1569972946]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(288, 312)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="HK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1373955439]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(312, 312)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(48, 0, 16, 16)
+
+[node name="Punches" type="Node2D" parent="Control/Game UI/Controller" unique_id=730848392]
+position = Vector2(-16, 0)
+
+[node name="LP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=1591935388]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(264, 288)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)
+
+[node name="MP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=1156513423]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(288, 288)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 16)
+
+[node name="HP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=941654143]
+modulate = Color(0.5, 0.5, 0.5, 1)
+position = Vector2(312, 288)
+texture = ExtResource("10_tw3kd")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
 
 [node name="Game Over Menu" type="Control" parent="Control" unique_id=482603369]
 visible = false
