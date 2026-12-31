@@ -171,7 +171,7 @@ func add_score(chain_length: int, is_perfect: bool, isolated_flag: bool) -> void
 	else:
 		current_score += (chain_length * LEVEL_NUMBER * perfect_mult) ^ 2
 		
-	LEVEL_NUMBER = 1 + current_score / 500
+	LEVEL_NUMBER = 1 + floor(current_score / 500.0)
 
 func _physics_process(delta: float) -> void:
 	if game_over: return

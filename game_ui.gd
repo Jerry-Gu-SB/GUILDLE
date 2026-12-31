@@ -6,9 +6,9 @@ extends Control
 
 const SCORE_LENGTH: int = 10
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var bubbles_tilemaplayer_score = str(bubbles_tilemaplayer_node.current_score)
-	var score_text: String
+	var score_text: String = ""
 	
 	for i in range(SCORE_LENGTH - len(bubbles_tilemaplayer_score)):
 		if len(bubbles_tilemaplayer_score) > SCORE_LENGTH: break

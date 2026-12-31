@@ -13,18 +13,18 @@ script = ExtResource("1_5b7ti")
 
 [node name="PERFECT" type="RichTextLabel" parent="Main Menu" unique_id=1795429645]
 layout_mode = 2
-text = "PERFECT!"
+text = "PERFECT CHARGERS!"
 fit_content = true
 horizontal_alignment = 1
 
 [node name="High Score" type="RichTextLabel" parent="Main Menu" unique_id=1091253321]
 layout_mode = 2
-text = "HIgh score:"
+text = "High Score:"
 fit_content = true
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Main Menu" unique_id=2075969800]
 layout_mode = 2
-text = "start!"
+text = "START!"
 
 [connection signal="pressed" from="Main Menu/Button" to="Main Menu" method="_on_start_button_pressed"]

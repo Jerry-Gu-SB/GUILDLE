@@ -13,9 +13,16 @@ extends Control
 @onready var sprite_down_arrow: Sprite2D = $Direction/Arrow_Down
 @onready var sprite_left_arrow: Sprite2D = $Direction/Arrow_Left
 
-func _physics_process(delta: float) -> void:
+@onready var punch_charge_rectangles: Control = $"Punches/Punch Charge Rectangles"
+@onready var kick_charge_rectangles: Control = $"Kicks/Kick Charge Rectangles"
+
+@onready var kick_input_node: Node = $"../../../Kick"
+@onready var boom_input_node: Node = $"../../../Boom"
+
+func _physics_process(_delta: float) -> void:
 	light_up_buttons()
 	light_up_arrows()
+	light_up_charge()
 	
 func light_up_buttons() -> void:
 	sprite_LK.self_modulate.v = .5
@@ -57,3 +64,18 @@ func light_up_arrows() -> void:
 		
 	if Input.is_action_pressed("ui_left"):
 		sprite_left_arrow.self_modulate.v = 1
+
+func light_up_charge() -> void:
+	punch_charge_rectangles.hide()
+	kick_charge_rectangles.hide()
+	if kick_input_node.charged:
+		kick_charge_rectangles.show()
+	if boom_input_node.charged:
+		punch_charge_rectangles.show()
+
+
+func _on_hide_controller_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		self.hide()
+	else:
+		self.show()

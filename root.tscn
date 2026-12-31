@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://bh6wrf2klc7d0" path="res://Scripts/Stage/death_zone.gd" id="14_qwhpj"]
 [ext_resource type="Script" uid="uid://dhfxtp8lefcje" path="res://Scripts/Menus/game_over_menu.gd" id="15_qt76e"]
 [ext_resource type="Script" uid="uid://dhp7tyj12tgqa" path="res://game_ui.gd" id="15_sq7yr"]
+[ext_resource type="Script" uid="uid://rlmmbcw7gyk3" path="res://hide_controller_button.gd" id="16_3dlgs"]
+[ext_resource type="Texture2D" uid="uid://dw8uhjaqbyv3e" path="res://Art Assets/eye-sprite-sheet.png" id="16_50g4q"]
 [ext_resource type="Script" uid="uid://qic73cay60tb" path="res://controller_ui.gd" id="16_r3r3k"]
 [ext_resource type="Texture2D" uid="uid://d0stni0akcfh8" path="res://Art Assets/Button Icons/arrow_sprite.png" id="18_blcw0"]
 
@@ -101,6 +103,8 @@ sources/1 = SubResource("TileSetAtlasSource_tw3kd")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jx01"]
 size = Vector2(328, 32)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3dlgs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kxjde"]
 corner_radius_top_left = 20
@@ -212,6 +216,7 @@ offset_bottom = 414.0
 script = ExtResource("15_sq7yr")
 
 [node name="Current Score" type="RichTextLabel" parent="Control/Game UI" unique_id=1394441825]
+texture_filter = 1
 layout_mode = 0
 offset_left = -323.0
 offset_top = -18.0
@@ -221,6 +226,7 @@ text = " Score: 0000000000"
 fit_content = true
 
 [node name="Level" type="RichTextLabel" parent="Control/Game UI" unique_id=1090817805]
+texture_filter = 1
 layout_mode = 0
 offset_left = 258.0
 offset_top = -19.0
@@ -229,12 +235,65 @@ offset_bottom = 27.0
 text = "Level: 0"
 fit_content = true
 
+[node name="Hide Controller" type="Button" parent="Control/Game UI" unique_id=309380809]
+texture_filter = 1
+layout_mode = 0
+offset_left = 304.0
+offset_top = 328.0
+offset_right = 320.0
+offset_bottom = 344.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3dlgs")
+toggle_mode = true
+script = ExtResource("16_3dlgs")
+
+[node name="Eye Sprite" type="Sprite2D" parent="Control/Game UI/Hide Controller" unique_id=218673675]
+position = Vector2(8, 8)
+texture = ExtResource("16_50g4q")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
 [node name="Controller" type="Control" parent="Control/Game UI" unique_id=1244181776]
 anchors_preset = 0
 script = ExtResource("16_r3r3k")
 
 [node name="Kicks" type="Node2D" parent="Control/Game UI/Controller" unique_id=667123373]
 position = Vector2(-16, 0)
+
+[node name="Kick Charge Rectangles" type="Control" parent="Control/Game UI/Controller/Kicks" unique_id=308740536]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control/Game UI/Controller/Kicks/Kick Charge Rectangles" unique_id=2025472523]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 304.0
+offset_right = 272.0
+offset_bottom = 320.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
+
+[node name="ColorRect2" type="ColorRect" parent="Control/Game UI/Controller/Kicks/Kick Charge Rectangles" unique_id=1162815625]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 304.0
+offset_right = 320.0
+offset_bottom = 320.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
+
+[node name="ColorRect3" type="ColorRect" parent="Control/Game UI/Controller/Kicks/Kick Charge Rectangles" unique_id=1635732706]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 304.0
+offset_right = 296.0
+offset_bottom = 320.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
 
 [node name="LK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1095833137]
 texture_filter = 1
@@ -259,6 +318,44 @@ region_rect = Rect2(48, 0, 16, 16)
 
 [node name="Punches" type="Node2D" parent="Control/Game UI/Controller" unique_id=730848392]
 position = Vector2(-16, 0)
+
+[node name="Punch Charge Rectangles" type="Control" parent="Control/Game UI/Controller/Punches" unique_id=1972998636]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 264.0
+offset_top = 288.0
+offset_right = 304.0
+offset_bottom = 328.0
+
+[node name="ColorRect4" type="ColorRect" parent="Control/Game UI/Controller/Punches/Punch Charge Rectangles" unique_id=266785124]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
+
+[node name="ColorRect5" type="ColorRect" parent="Control/Game UI/Controller/Punches/Punch Charge Rectangles" unique_id=391576555]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 8.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
+
+[node name="ColorRect6" type="ColorRect" parent="Control/Game UI/Controller/Punches/Punch Charge Rectangles" unique_id=1021685943]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -8.0
+offset_right = 32.0
+offset_bottom = 8.0
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+color = Color(8.327952, 9.459709, 0.45957056, 0.42352942)
 
 [node name="LP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=1591935388]
 texture_filter = 1
@@ -348,5 +445,6 @@ text = "Return to Main Menu
 layout_mode = 2
 text = "Retry?"
 
+[connection signal="toggled" from="Control/Game UI/Hide Controller" to="Control/Game UI/Controller" method="_on_hide_controller_toggled"]
 [connection signal="pressed" from="Control/Game Over Menu/BoxContainer/Main Menu" to="Control/Game Over Menu" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Control/Game Over Menu/BoxContainer/Retry" to="Control/Game Over Menu" method="_on_retry_pressed"]
