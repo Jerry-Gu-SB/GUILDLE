@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dhfxtp8lefcje" path="res://Scripts/Menus/game_over_menu.gd" id="15_qt76e"]
 [ext_resource type="Script" uid="uid://dhp7tyj12tgqa" path="res://game_ui.gd" id="15_sq7yr"]
 [ext_resource type="Script" uid="uid://qic73cay60tb" path="res://controller_ui.gd" id="16_r3r3k"]
+[ext_resource type="Texture2D" uid="uid://d0stni0akcfh8" path="res://Art Assets/Button Icons/arrow_sprite.png" id="18_blcw0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qw60f"]
 friction = 0.0
@@ -154,6 +155,7 @@ tile_set = SubResource("TileSet_icn7q")
 
 [node name="Bubbles" type="TileMapLayer" parent="TileMap" unique_id=1264553345]
 unique_name_in_owner = true
+texture_filter = 1
 position = Vector2(-160, 0)
 tile_set = SubResource("TileSet_4mjhc")
 use_kinematic_bodies = true
@@ -235,21 +237,21 @@ script = ExtResource("16_r3r3k")
 position = Vector2(-16, 0)
 
 [node name="LK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1095833137]
-self_modulate = Color(0.48, 0.48, 0.48, 1)
+texture_filter = 1
 position = Vector2(264, 312)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
 region_rect = Rect2(16, 0, 16, 16)
 
 [node name="MK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1569972946]
-modulate = Color(0.5, 0.5, 0.5, 1)
+texture_filter = 1
 position = Vector2(288, 312)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
 region_rect = Rect2(32, 0, 16, 16)
 
 [node name="HK" type="Sprite2D" parent="Control/Game UI/Controller/Kicks" unique_id=1373955439]
-modulate = Color(0.5, 0.5, 0.5, 1)
+texture_filter = 1
 position = Vector2(312, 312)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
@@ -259,25 +261,50 @@ region_rect = Rect2(48, 0, 16, 16)
 position = Vector2(-16, 0)
 
 [node name="LP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=1591935388]
-modulate = Color(0.5, 0.5, 0.5, 1)
+texture_filter = 1
 position = Vector2(264, 288)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
 region_rect = Rect2(0, 16, 16, 16)
 
 [node name="MP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=1156513423]
-modulate = Color(0.5, 0.5, 0.5, 1)
+texture_filter = 1
 position = Vector2(288, 288)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
 region_rect = Rect2(16, 16, 16, 16)
 
 [node name="HP" type="Sprite2D" parent="Control/Game UI/Controller/Punches" unique_id=941654143]
-modulate = Color(0.5, 0.5, 0.5, 1)
+texture_filter = 1
 position = Vector2(312, 288)
 texture = ExtResource("10_tw3kd")
 region_enabled = true
 region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Direction" type="Node2D" parent="Control/Game UI/Controller" unique_id=249297277]
+
+[node name="Arrow_Up" type="Sprite2D" parent="Control/Game UI/Controller/Direction" unique_id=90320347]
+texture_filter = 1
+position = Vector2(208, 280)
+texture = ExtResource("18_blcw0")
+
+[node name="Arrow_Right" type="Sprite2D" parent="Control/Game UI/Controller/Direction" unique_id=1059760793]
+texture_filter = 1
+position = Vector2(224, 296)
+rotation = 1.5707964
+texture = ExtResource("18_blcw0")
+
+[node name="Arrow_Down" type="Sprite2D" parent="Control/Game UI/Controller/Direction" unique_id=1406933871]
+texture_filter = 1
+position = Vector2(208, 312)
+rotation = 3.1415927
+texture = ExtResource("18_blcw0")
+
+[node name="Arrow_Left" type="Sprite2D" parent="Control/Game UI/Controller/Direction" unique_id=629967033]
+texture_filter = 1
+position = Vector2(192, 296)
+rotation = -1.5707964
+texture = ExtResource("18_blcw0")
 
 [node name="Game Over Menu" type="Control" parent="Control" unique_id=482603369]
 visible = false
